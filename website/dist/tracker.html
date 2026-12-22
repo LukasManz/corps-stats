@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script src="theme.js"></script><title>Season Tracker | CorpsStats</title><meta name="description" content="Browse drum corps competition scores, DCI Finals standings, caption results and judge recaps from 1972 to 2026."><meta property="og:title" content="Season Tracker | CorpsStats"><meta property="og:description" content="Browse drum corps competition scores, DCI Finals standings, caption results and judge recaps from 1972 to 2026."><meta property="og:type" content="website"><link rel="icon" href="icon.svg"><link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="web.css"><link rel="stylesheet" href="tracker.css"></head><body class="tracker"><a class="skip" href="#content">Skip to content</a>
+<div class="top"><div class="wrap"><a class="word" href="index.html"><img width="34" height="34" alt="" src="icon.svg">CorpsStats</a><button type="button" id="theme" aria-label="Switch to dark mode"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="moon" stroke-width="2.2" d="M21.9 12.6A9 9 0 1 1 11.4 2.1A8 8 0 0 0 21.9 12.6Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><button id="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div id="navigation" role="navigation" aria-label="Main"><a href="index.html">Home</a><a href="scores.html">Scores</a><a aria-current="page" href="tracker.html">Season Tracker</a><a href="corps.html">Corps</a><a href="judges.html">Judges</a><a href="history.html">Finals history</a><a href="records.html">Records</a><a href="about.html">About</a></div></div></div>
+<main class="wrap inner" id="content">
+<div class="row"><h1>Season Tracker</h1><button id="reset">Reset filters</button></div>
+<p id="status" role="status">Loading scores…</p>
+<div id="dashboard" hidden>
+<div class="filters">
+<label>Season<select id="season"></select></label>
+<label>Division<select id="division"></select></label>
+<label>Caption<select id="caption"></select></label>
+<label>From<input type="date" id="start"></label>
+<label>Through<input type="date" id="end"></label>
+</div>
+<section class="graph">
+<div class="legend"><div id="chips"></div><select id="add" aria-label="Add a corps"></select></div>
+<div id="plot" tabindex="0" role="slider" aria-label="Explore performance dates"></div>
+<div id="readout"></div>
+<div class="controls"><button id="play">Play</button><input id="timeline" type="range" min="0" aria-label="Replay season through date"><output id="asof" for="timeline"></output></div>
+</section>
+<div class="row"><h2>Leaderboard</h2><span id="summary"></span></div>
+<p>Ranked by each corps’ latest score in the selected period. Change is measured from its previous performance.</p>
+<div class="tablebox"><table><thead><tr><th>Corps</th><th>Latest</th><th>High</th><th>Average</th><th>Change</th><th>Shows</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>How to read the tracker</summary><p>Choose up to eight corps. Select a name above the chart to hide or show its line. Hover, tap or use the arrow keys to inspect a date. Select a result below the chart to open its show.</p>
+<p>Dots are recorded scores. Lines connect performances on different dates and do not represent scores between shows. The slider advances by competition date. Scores may come from different shows, panels or scoring systems. Missing captions are skipped.</p>
+<p>Division filters include corps recorded in that division during the season, including their appearances at combined shows. Unclassified includes historical entries without a known division. Coverage varies by season.</p></details>
+</div></main><footer><div class="wrap"><span>CorpsStats · <span id="dataStatus">Score archive</span></span><a href="api.html">API docs</a><a href="about.html#sources">Sources and coverage</a></div></footer>
+<script src="nav.js"></script><script src="seasons.js"></script><script src="tracker.js"></script></body></html>

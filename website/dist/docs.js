@@ -1,0 +1,1 @@
+fetch('https://corpsstats-api.belovedlobster16.chatgpt.site/v1/finals/2026').then(r=>r.json()).then(d=>document.getElementById('preview').textContent=JSON.stringify(d,null,2)).catch(()=>document.getElementById('preview').textContent='Preview unavailable.')
