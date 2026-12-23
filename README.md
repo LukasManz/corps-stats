@@ -1,74 +1,141 @@
 # CorpsStats
 
-Explore drum corps scores by season, show, corps, caption and judge. The archive contains **56,745 results across 53 seasons** from 1972 through 2026. Coverage varies by season and excludes 2020 and 2021.
+[Live website](https://corps-stats.vercel.app/) · [API documentation](https://corps-stats.vercel.app/api.html) · [Try the API](https://corps-stats.vercel.app/api/v1/finals/2026)
 
-[Public API documentation](https://corpsstats-api.belovedlobster16.chatgpt.site/) · [2026 Finals JSON](https://corpsstats-api.belovedlobster16.chatgpt.site/v1/finals/2026) · [Historical data notes](website/dist/NOTES.md)
+CorpsStats is an independent drum corps results archive and public REST API. Follow a corps through a season, see how individual captions shaped the final standings, or use the same scores in your own analysis.
 
-## Run the website
+**53 seasons** · **56,745 competition results** · **215 judge profiles** · **1972–2026**
 
-From the repository root, use Python 3.10 or newer.
+## Explore the archive
 
-```sh
-python -m http.server 8000 --bind 127.0.0.1 --directory website/dist
+The Bluecoats scored **82.200** at the 2026 DCI Capital Classic and **99.100** at World Championship Finals. How did they gain 16.900 points over the course of the summer?
+
+1. Open the [2026 Bluecoats season tracker](https://corps-stats.vercel.app/tracker.html?year=2026&corps=Bluecoats) and switch between overall score and percussion to see how each progressed.
+2. Open the [2026 Finals recap](https://corps-stats.vercel.app/scores.html?year=2026) and sort by a caption to see where the order changes. A caption is a judged category, such as brass, percussion or color guard.
+3. Select a judge’s name in the recap to explore their assignments and see which shows have individual marks.
+
+| View | What you can explore |
+| --- | --- |
+| [Scores](https://corps-stats.vercel.app/scores.html) | Finals standings, individual shows, point gaps and detailed recaps |
+| [Season Tracker](https://corps-stats.vercel.app/tracker.html) | Score trends across corps, date ranges and captions |
+| [Corps](https://corps-stats.vercel.app/corps.html) | A corps’ competition history and season results |
+| [Judge Explorer](https://corps-stats.vercel.app/judges.html) | Assignments, Finals appearances and rank agreement for judges scoring the same caption |
+| [Finals History](https://corps-stats.vercel.app/history.html) | Champions, winning scores and margins by season |
+| [Records](https://corps-stats.vercel.app/records.html) | High scores, winning streaks and close finishes by decade |
+
+## Public API
+
+The read-only API returns JSON and requires no API key. The base URL is `https://corps-stats.vercel.app/api/v1`.
+
+| GET endpoint | Response |
+| --- | --- |
+| [`/seasons`](https://corps-stats.vercel.app/api/v1/seasons) | Available seasons, newest first |
+| [`/finals/{year}`](https://corps-stats.vercel.app/api/v1/finals/2026) | Finals placements, scores and available caption data |
+| [`/shows/{year}`](https://corps-stats.vercel.app/api/v1/shows/2026) | Show IDs, dates, locations and entry counts |
+| [`/shows/{year}/{id}`](https://corps-stats.vercel.app/api/v1/shows/2026/2026-dci-world-championship-finals) | One competition field and its results |
+| [`/scores/{year}`](https://corps-stats.vercel.app/api/v1/scores/2026?corps=Bluecoats) | Individual performances, optionally filtered by `corps` and `date` |
+| [`/health`](https://corps-stats.vercel.app/api/v1/health) | Backend name and number of available seasons |
+
+Use dates in `YYYY-MM-DD` format. Corps names use case-insensitive exact matching. The shows list also accepts a date filter. An invalid filter returns HTTP 400, while a missing season or show returns HTTP 404.
+
+### JavaScript · Get the Finals podium
+
+Run this in a browser console or a JavaScript module with top-level `await`.
+
+```js
+const response = await fetch("https://corps-stats.vercel.app/api/v1/finals/2026");
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+const { results } = await response.json();
+console.table(
+  results
+    .filter(({ place }) => place <= 3)
+    .map(({ place, corps, score }) => ({ place, corps, score: score.toFixed(3) }))
+);
 ```
 
-Open [localhost:8000](http://localhost:8000). On Windows, use `py` if Python is installed through the launcher. Serving the folder over HTTP allows the browser to load the JSON files.
+| Place | Corps | Score |
+| ---: | --- | ---: |
+| 1 | Bluecoats | 99.100 |
+| 2 | Blue Devils | 97.500 |
+| 3 | Carolina Crown | 97.038 |
 
-Start with **Scores** to open Finals for a season, then select a show and sort by caption. Click a judge's name to open their assignments. In **Season Tracker**, choose a corps and a caption to follow scores over time.
+### Python · Calculate a corps’ improvement
 
-## Project structure
-
-| Directory | Contents |
-| --- | --- |
-| [website](website/) | Current nine-page site, vanilla JavaScript, CSS, SVG charts, score files and Python index builders |
-| [api](api/) | JavaScript Worker with embedded season data, source template and tests |
-| [legacy](legacy/) | Earlier standalone Python and SQLite edition with CSV imports, sync tools and separate tests |
-
-The website reads local JSON. The public API serves a separate snapshot of the same season files. The legacy edition has its own data snapshot and creates its database on first run. Its sync process does not update the current website or public API. See the [legacy guide](legacy/README.md) before using its network sync.
-
-## Fetch results in Python
+This example uses the Python standard library. It compares the first and last recorded performances in the season.
 
 ```python
 import json
+from urllib.parse import urlencode
 from urllib.request import urlopen
 
-url = "https://corpsstats-api.belovedlobster16.chatgpt.site/v1/finals/2026"
+query = urlencode({"corps": "Bluecoats"})
+url = f"https://corps-stats.vercel.app/api/v1/scores/2026?{query}"
 with urlopen(url, timeout=15) as response:
-    finals = json.load(response)
-for row in finals["results"][:3]:
-    print(row["place"], row["corps"], row["score"])
+    scores = json.load(response)["scores"]
+
+if scores:
+    change = scores[-1]["score"] - scores[0]["score"]
+    print(f"{len(scores)} performances, {change:+.3f} points")
 ```
 
-## Verify or refresh the archive
+Expected output is `17 performances, +16.900 points`.
 
-Run these checks from the repository root with Node.js 22+ and Python 3.10+. No package installation is required.
+## How it works
+
+The frontend uses HTML, CSS, JavaScript and SVG charts. Filtered views can be shared by URL, and the theme preference is saved in browser storage.
+
+The website and API use the same underlying season data in two forms.
+
+- **Website** — JSON files in [website/dist/years](website/dist/years/) provide a local fallback for score views. Python scripts generate separate indexes for corps, records and judges.
+- **API** — A [Node.js function](website/api/archive.mjs) on Vercel serves a compressed snapshot of the season files. It decompresses the requested season in memory, so requests work without runtime access to the static site directory.
+- **Routing** — [website/vercel.json](website/vercel.json) routes public `/api/v1/*` requests to the function. The production entry point is inside `website/api/`. The repository’s top-level `api/` directory contains the earlier Worker implementation.
+
+## Run locally
+
+Clone the repository and enter the Vercel project directory. The commands below use Python 3.10+ and Node.js 22+. No package installation is needed for the static preview or API tests.
 
 ```sh
-cd api
-node scripts/test.mjs ../website/dist
-cd ../legacy
-python -m unittest
-node check.js
+git clone https://github.com/LukasManz/corps-stats.git
+cd corps-stats/website
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-The API tests compare every season's Finals results and show and score counts to the website files. They also cover ties, filters, invalid dates, missing seasons and HTTP methods. GitHub Actions runs the checks on pushes and pull requests.
-
-After editing existing season files in `website/dist/years/`, rebuild the derived indexes and Worker from the repository root.
+Open [localhost:8000](http://localhost:8000). On Windows, substitute `py` for `python3`. The static server serves the frontend only. To exercise the API handler directly, run the tests from `website/` in a second terminal.
 
 ```sh
-python website/build-corps.py
-python website/build-records.py
-python website/build-judges.py
-cd api
-python scripts/import.py ../website/dist
-node scripts/test.mjs ../website/dist
+node tests/archive.mjs
 ```
 
-Edit Worker logic in `api/worker/api.txt`. The import script overwrites `api/worker/index.js`. When adding seasons, review the season and Finals lists, record ranges, documentation, importer counts and test expectations. Deployment settings are intentionally excluded. The static site and Worker can be hosted separately. Links in the docs point to the original deployments.
+The tests compare Finals results, show counts and score counts with the season files. They also cover the 1999 Finals tie, filtered scores, invalid dates, unavailable seasons, HTTP methods and cross-origin headers.
 
-## Data and attribution
+## Update the archive
 
-- Annual scores and show index from [GetHorizontal63](https://github.com/GetHorizontal63/dci_score_history) under [Apache 2.0](website/dist/Apache-LICENSE.txt). Caption data from [Evan Murray](https://github.com/EMurray16/dci-score-history) under the [MIT license](website/dist/MIT-LICENSE.txt).
-- Adapted scores and judge assignments from [Patrick Glenn](https://github.com/doeixd/dci-score-predictor/tree/main/kaggle/dataset) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Adaptations include grouping shows by class, calculating totals and formatting judge IDs. See [source notes](legacy/source/README.md).
-- [DCI scores](https://www.dci.org/scores/) and linked recaps provide additional results. Individual judge marks are only available for some shows. The judge explorer distinguishes these from single-judge caption totals and excludes shared scores from individual averages.
-- [Inter font license](website/dist/Inter-LICENSE.txt). Third-party notices apply to their respective materials. This independent archive is unaffiliated with DCI.
+After correcting an existing season in `website/dist/years/`, run these commands from `website/` in order.
+
+```sh
+python3 build-corps.py
+python3 build-records.py
+python3 build-judges.py
+node refresh-archive.mjs
+node tests/archive.mjs
+```
+
+Commit the updated season files, generated indexes and `api/archive.mjs` together. Skipping the refresh step leaves the public API on the previous snapshot. When adding a new season, review the season list, Finals summaries, record ranges, snapshot date and expected test counts.
+
+### Deployment
+
+The Vercel project uses `website` as its root, `dist` as its output directory and **Other** as the framework preset. The build and install commands are empty because the generated files are committed. After deployment, check [API health](https://corps-stats.vercel.app/api/v1/health) and a [filtered scores request](https://corps-stats.vercel.app/api/v1/scores/2026?corps=Bluecoats) to verify routing and data access.
+
+## Coverage and attribution
+
+Coverage varies by year. The archive excludes 2020 and 2021, and 2026 coverage is partial. Earlier results can include other circuits. Scoring systems changed over time, so comparisons across eras require context. Tied scores share a rank.
+
+Some recaps list judges without individual marks. Judge Explorer identifies single-judge caption totals separately and excludes shared scores from individual averages.
+
+- [GetHorizontal63](https://github.com/GetHorizontal63/dci_score_history) provided historical results and the show index under [Apache 2.0](website/dist/Apache-LICENSE.txt).
+- [Evan Murray](https://github.com/EMurray16/dci-score-history) provided historical caption data under the [MIT license](website/dist/MIT-LICENSE.txt).
+- [Patrick Glenn’s DCI dataset](https://github.com/doeixd/dci-score-predictor/tree/main/kaggle/dataset) provided later scores and judging assignments. The adapted data is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes include grouping results by show and division, calculating caption totals and formatting judge identifiers.
+- [Archive notes](website/dist/NOTES.md) document historical corrections and matching rules. [Inter](website/dist/Inter-LICENSE.txt) is the site typeface.
+
+CorpsStats is an independent project by [Lukas Curtil](https://github.com/LukasManz). For official results, visit [Drum Corps International](https://www.dci.org/scores/).
