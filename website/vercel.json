@@ -1,8 +1,11 @@
 {
-  "rewrites": [
-    {
-      "source": "/api/v1/:path*",
-      "destination": "https://corpsstats-api.belovedlobster16.chatgpt.site/v1/:path*"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/archive.mjs": {
+      "includeFiles": "dist/years/*.json"
     }
+  },
+  "rewrites": [
+    { "source": "/api/v1/:path*", "destination": "/api/archive" }
   ]
 }
