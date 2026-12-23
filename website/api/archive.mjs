@@ -57,6 +57,8 @@ export default {
       if (!seasons.includes(Number(year))) return fail('Season unavailable', 404)
       if (key && kind !== 'shows') return fail('Unknown endpoint', 404)
 
+      // The Vercel rewrite captures :path*. Routing already uses the URL pathname.
+      searchParams.delete('path')
       const allowed = key || kind === 'finals' ? [] : kind === 'scores' ? ['corps', 'date'] : ['date']
       for (const k of searchParams.keys()) {
         if (!allowed.includes(k) || !searchParams.get(k).trim() || searchParams.getAll(k).length !== 1) {
