@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/v1/:path*",
+      "destination": "https://corpsstats-api.belovedlobster16.chatgpt.site/v1/:path*"
+    }
+  ]
+}
