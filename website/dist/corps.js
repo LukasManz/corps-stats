@@ -19,7 +19,7 @@ function directory(all){
  by('count').textContent=num(list.length)+(list.length===1?' matching profile':' matching profiles');
  by('cards').innerHTML=list.slice(0,limit).map(c=>{
  const span=c.ys.length===1?c.ys[0]:c.ys.at(-1)+' – '+c.ys[0];
- return '<a class="card" href="'+route(c.name,year.value||c.ys[0])+'"><strong>'+safe(c.name)+'</strong><small>'+span+' · '+num(c.count)+' result'+(c.count===1?'':'s')+'</small><div><span>Best score <b>'+fmt(c.high)+'</b></span>'+(c.wins?'<em>'+c.wins+(c.wins===1?' title':' titles')+'</em>':'')+'</div></a>'
+ return '<a class="card" href="'+route(c.name,year.value||c.ys[0])+'"><strong>'+safe(c.name)+(year.value?' <span class="seasonBadge">'+year.value+'</span>':'')+'</strong><small>'+span+' · '+num(c.count)+' result'+(c.count===1?'':'s')+'</small><div><span>Best score <b>'+fmt(c.high)+'</b></span>'+(c.wins?'<em>'+c.wins+(c.wins===1?' title':' titles')+'</em>':'')+'</div></a>'
  }).join('')||'<p>No matches. Try a different name or season.</p>';
  by('cards').querySelectorAll('.card').forEach((card,i)=>{
    const wrapper=document.createElement('div');
@@ -37,7 +37,7 @@ function profile(c){
  const ys=yearsOf(c),y=ys.includes(params.get('year'))?params.get('year'):ys[0];
  const stats=[['Championships',titles(c)],['Medals',c.finals.filter(f=>f[1]<=3).length],['Finals appearances',c.finals.length],['Highest score',fmt(c.high)]];
  document.title=c.name+' · '+y+' | CorpsStats';
- main.innerHTML='<a class="back" href="corps.html">All corps</a><div class="row"><h1>'+safe(c.name)+'</h1><label>Season <select id="year">'+options(ys)+'</select></label></div><p>'+ys.length+' archived season'+(ys.length===1?'':'s')+' · '+num(c.count)+(c.count===1?' result':' results')+(aliases(c).length>1?' · Includes '+aliases(c).filter(n=>n!==c.name).map(safe).join(', '):'')+'</p><div class="stats">'+stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><p class="note">Titles and medals include ties at top-division Finals. Highest score includes all archived shows.</p><div id="seasonView"><p role="status">Loading '+y+' scores…</p></div><h2>Finals history</h2><p>Top-division Finals across all archived seasons.</p><div id="past">'+(c.finals.slice().reverse().map(([yr,p,s])=>'<div class="past"><a href="'+route(c.name,yr)+'">'+yr+'</a><span>Place '+p+'</span><a href="scores.html?year='+yr+'">'+fmt(s)+'</a></div>').join('')||'<p>No top-division Finals results recorded.</p>')+'</div>';
+ main.innerHTML='<a class="back" href="corps.html">All corps</a><div class="row"><h1>'+safe(c.name)+' <span class="seasonBadge">'+y+'</span></h1><label>Season <select id="year">'+options(ys)+'</select></label></div><p>Career · '+ys.length+' season'+(ys.length===1?'':'s')+' · '+num(c.count)+(c.count===1?' result':' results')+(aliases(c).length>1?' · Includes '+aliases(c).filter(n=>n!==c.name).map(safe).join(', '):'')+'</p><div class="stats">'+stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><p class="note">Titles and medals include ties at top-division Finals. Highest score includes all archived shows.</p><div id="seasonView"><p role="status">Loading '+y+' scores…</p></div><h2>Finals history</h2><p>Top-division Finals across all archived seasons.</p><div id="past">'+(c.finals.slice().reverse().map(([yr,p,s])=>'<div class="past"><a href="'+route(c.name,yr)+'">'+yr+'</a><span>Place '+p+'</span><a href="scores.html?year='+yr+'">'+fmt(s)+'</a></div>').join('')||'<p>No top-division Finals results recorded.</p>')+'</div>';
  main.querySelector('h1').append(favorites.button(c.name));
  favorites.sync();
  by('year').value=y;by('year').onchange=()=>location.assign(route(c.name,by('year').value));
@@ -58,7 +58,7 @@ async function loadSeason(c,y){
  archiveNotice(!live.length);
  const labels={overall:'Overall',general_effect:'General Effect',visual:'Visual',music:'Music',color_guard:'Color Guard',visual_analysis:'Visual Analysis',visual_proficiency:'Visual Proficiency',visual_performance:'Visual Performance',visual_ensemble:'Visual Ensemble',brass:'Brass',music_analysis:'Music Analysis',music_ensemble:'Music Ensemble',percussion:'Percussion'};
  const keys=Object.keys(labels).filter(k=>k==='overall'||rows.some(r=>Number.isFinite(r.captions?.[k])));
- panel.innerHTML='<div class="trend"><div class="row"><h2>'+y+' progression</h2><select id="metric" aria-label="Score or caption">'+keys.map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('')+'</select></div><p id="overview"></p><div id="plot"></div><a id="focusPoint"></a></div><h2>Competition history</h2><p id="coverage"></p><div id="meets"></div>';
+ panel.innerHTML='<div class="trend"><div class="row"><h2>'+y+' progression</h2><select id="metric" aria-label="Score or caption">'+keys.map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('')+'</select></div><p id="overview"></p><div id="plot"></div><a id="focusPoint"></a></div><h2>'+y+' competition history</h2><p id="coverage"></p><div id="meets"></div>';
  const metric=by('metric');
  function draw(){
  const k=metric.value;

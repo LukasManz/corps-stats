@@ -41,7 +41,7 @@ function card(p,i){
   const name=p.name,year=yearPicker.value,row=stats.get(name),article=document.createElement('article')
   const href='corps.html?name='+encodeURIComponent(name)+'&year='
   const lastYear=Object.keys(p.years).at(-1)
-  article.innerHTML='<div class="cardTitle"><h2><a href="'+href+(row?year:lastYear)+'">'+escapeText(name)+'</a></h2></div>'
+  article.innerHTML='<div class="cardTitle"><h2><a href="'+href+(row?year:lastYear)+'">'+escapeText(name)+'</a> <span class="seasonBadge">'+year+'</span></h2></div>'
   article.firstChild.append(favorites.button(name))
   if(!row){
     article.insertAdjacentHTML('beforeend','<p>No archived results for '+year+'.</p><a href="'+href+lastYear+'">View '+lastYear+' season →</a>')
@@ -86,6 +86,7 @@ async function read(file){
 }
 async function load(){
   const id=++request,year=yearPicker.value
+  dash('seasonHeading').textContent=year+' SEASON'
   stats=null
   dash('dashStatus').textContent='Loading '+year+' scores…'
   dash('picker').hidden=dash('rankNote').hidden=true

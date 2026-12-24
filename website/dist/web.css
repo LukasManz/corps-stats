@@ -131,3 +131,7 @@ body:has(#archiveFinder[open]){overflow:hidden}
 .starCard strong{padding-right:34px}
 .starCard .favorite{position:absolute;right:9px;top:11px}
 .profiles h1 .favorite{margin-left:10px;border-color:var(--line)}
+
+.seasonBadge{display:inline-block;vertical-align:middle;font-size:.77em;font-weight:670;line-height:1.3;letter-spacing:-.025em;color:var(--accent);background:var(--night-tint,#eeedff);border-radius:.5em;padding:.16em .52em}
+.profiles h1 .seasonBadge{font-size:.6em}
+.profiles #year{font-weight:650}
