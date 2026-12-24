@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "CorpsStats",
+  "short_name": "CorpsStats",
+  "description": "Drum corps scores, season trends and judge recaps.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5348dc",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "My Corps", "url": "/dashboard.html"},
+    {"name": "Scores", "url": "/scores.html"},
+    {"name": "Season Tracker", "url": "/tracker.html"}
+  ]
+}

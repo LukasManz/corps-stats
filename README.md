@@ -167,3 +167,11 @@ The browser loads a static index on first use. Queries stay in the browser until
 Star a corps in the directory, on its profile, or in My Corps to save it on this browser. The dashboard reads the selected season from the static archive and stores only the names of favorites under `corpsstats-favorites` in local storage. No account or synchronization across devices is required or provided.
 
 The latest score and change use consecutive results in the selected season. Season rank uses each corps’ highest score across all archived classes, with ties sharing a rank. This is an archive comparison, not an official DCI standing. Run `node tests/dashboard.mjs` from `website` to check results.
+
+### Installable web app
+
+Select **Install app** on the home page, mobile menu or footer. Supported browsers can open an installation prompt. Other browsers show instructions. The standalone app starts at Home, with shortcuts to My Corps, Scores and Season Tracker where supported.
+
+The service worker requires HTTPS or localhost. It saves the site layout, profiles and 2026 season on first setup. Open a season in Scores while online to save its archive. Other data, including judge and search indexes, is cached as requested. Online requests use the network first. Offline availability depends on browser storage and saved copies may be outdated. The public API requires a connection.
+
+Run `node tests/pwa.mjs` from `website` after changing assets. Keep the default year in `dist/sw.js` in sync with the latest season. To test locally, serve `website/dist` on localhost, open a recap, wait for the service worker to activate, then disconnect and reload.

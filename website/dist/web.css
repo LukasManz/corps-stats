@@ -135,3 +135,22 @@ body:has(#archiveFinder[open]){overflow:hidden}
 .seasonBadge{display:inline-block;vertical-align:middle;font-size:.77em;font-weight:670;line-height:1.3;letter-spacing:-.025em;color:var(--accent);background:var(--night-tint,#eeedff);border-radius:.5em;padding:.16em .52em}
 .profiles h1 .seasonBadge{font-size:.6em}
 .profiles #year{font-weight:650}
+
+/* App installation and offline status */
+.installApp{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--accent);background:none;padding:0;border:0;font:inherit;font-weight:560}
+.installApp[hidden],#navigation .installApp{display:none}
+.hero .installApp:not([hidden]){min-height:48px;border-radius:12px;padding:0 17px;font-size:.95rem;color:white;border:1px solid #ffffff63;background:#ffffff12}
+.hero .installApp:hover{background:#ffffff29}
+#installHelp{width:min(92vw,425px);border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--night-surface,#fff);color:var(--ink);box-shadow:0 20px 60px #10143233}
+#installHelp::backdrop{background:#0a102466;backdrop-filter:blur(4px)}
+#installHelp h2{font-size:1.55rem;margin:8px 0}
+#installHelp p{font-size:.94rem;line-height:1.55;color:var(--night-subtle,#515975)}
+#installHelp strong{color:var(--ink)}
+#installHelp button{width:100%;padding:12px;border-radius:12px;background:#5146ce;border:0;color:white;font-weight:600}
+#offlineNotice{background:var(--night-tint,#efeeff);color:var(--accent);padding:8px 16px;text-align:center;font-size:.88rem}
+@media(max-width:930px){
+ #navigation{max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain}
+ #hamburger[aria-expanded=true]+#navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:12px 4% 18px}
+ #navigation a,#navigation .installApp:not([hidden]){display:flex;justify-content:flex-start;align-items:center;min-height:46px;border-radius:10px;font-size:.9rem;padding:10px}
+ #navigation [aria-current],#navigation .installApp:not([hidden]){background:var(--night-tint,#efeeff)}
+}
