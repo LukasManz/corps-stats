@@ -161,3 +161,9 @@ Run `node tests/subscores.mjs` from `website` to check the pairs against the arc
 Use the magnifying glass or Ctrl+K (⌘K on macOS) on any page. Search by corps, judge, show title, city or season. Add a year to narrow the results, for example `2014 Blue Devils`. Arrow keys move through results, Enter opens the selection and Escape closes the dialog.
 
 The browser loads a static index on first use. Queries stay in the browser until a result is opened. After updating the yearly archives, corps profiles or judge directory, run `node build-search.mjs` from `website` and commit the regenerated `dist/search-index.json`.
+
+### My Corps
+
+Star a corps in the directory, on its profile, or in My Corps to save it on this browser. The dashboard reads the selected season from the static archive and stores only the names of favorites under `corpsstats-favorites` in local storage. No account or synchronization across devices is required or provided.
+
+The latest score and change use consecutive results in the selected season. Season rank uses each corps’ highest score across all archived classes, with ties sharing a rank. This is an archive comparison, not an official DCI standing. Run `node tests/dashboard.mjs` from `website` to check results.

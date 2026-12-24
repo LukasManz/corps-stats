@@ -21,6 +21,13 @@ function directory(all){
  const span=c.ys.length===1?c.ys[0]:c.ys.at(-1)+' – '+c.ys[0];
  return '<a class="card" href="'+route(c.name,year.value||c.ys[0])+'"><strong>'+safe(c.name)+'</strong><small>'+span+' · '+num(c.count)+' result'+(c.count===1?'':'s')+'</small><div><span>Best score <b>'+fmt(c.high)+'</b></span>'+(c.wins?'<em>'+c.wins+(c.wins===1?' title':' titles')+'</em>':'')+'</div></a>'
  }).join('')||'<p>No matches. Try a different name or season.</p>';
+ by('cards').querySelectorAll('.card').forEach((card,i)=>{
+   const wrapper=document.createElement('div');
+   wrapper.className='starCard';
+   card.replaceWith(wrapper);
+   wrapper.append(card,favorites.button(list[i].name))
+ });
+ favorites.sync();
  by('more').hidden=list.length<=limit;
  }
  q.oninput=year.onchange=order.onchange=()=>{limit=24;draw()};
@@ -31,6 +38,8 @@ function profile(c){
  const stats=[['Championships',titles(c)],['Medals',c.finals.filter(f=>f[1]<=3).length],['Finals appearances',c.finals.length],['Highest score',fmt(c.high)]];
  document.title=c.name+' · '+y+' | CorpsStats';
  main.innerHTML='<a class="back" href="corps.html">All corps</a><div class="row"><h1>'+safe(c.name)+'</h1><label>Season <select id="year">'+options(ys)+'</select></label></div><p>'+ys.length+' archived season'+(ys.length===1?'':'s')+' · '+num(c.count)+(c.count===1?' result':' results')+(aliases(c).length>1?' · Includes '+aliases(c).filter(n=>n!==c.name).map(safe).join(', '):'')+'</p><div class="stats">'+stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><p class="note">Titles and medals include ties at top-division Finals. Highest score includes all archived shows.</p><div id="seasonView"><p role="status">Loading '+y+' scores…</p></div><h2>Finals history</h2><p>Top-division Finals across all archived seasons.</p><div id="past">'+(c.finals.slice().reverse().map(([yr,p,s])=>'<div class="past"><a href="'+route(c.name,yr)+'">'+yr+'</a><span>Place '+p+'</span><a href="scores.html?year='+yr+'">'+fmt(s)+'</a></div>').join('')||'<p>No top-division Finals results recorded.</p>')+'</div>';
+ main.querySelector('h1').append(favorites.button(c.name));
+ favorites.sync();
  by('year').value=y;by('year').onchange=()=>location.assign(route(c.name,by('year').value));
  loadSeason(c,y).catch(()=>{by('seasonView').innerHTML='<p>Could not load this season. <a href="scores.html?year='+y+'">Open the score archive</a></p>'})
 }

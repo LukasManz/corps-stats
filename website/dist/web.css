@@ -120,3 +120,14 @@ body:has(#archiveFinder[open]){overflow:hidden}
 #finderList small{display:block;margin-top:2px;color:var(--night-subtle,#555e74);font-size:12px;font-weight:450}
 #finderList b{font-size:12px;font-weight:550;color:var(--accent)}
 @media(max-width:650px),(max-height:520px){#archiveFinder{margin-top:3dvh}.finderHelp{display:none}.finderBar{gap:8px;padding-left:14px}#finderList{max-height:calc(78dvh - 116px)}}
+
+/* Saved corps */
+@media(min-width:931px){#navigation{gap:clamp(9px,calc(5vw - 38px),23px)}}
+.favorite{display:inline-flex;align-items:center;justify-content:center;gap:7px;vertical-align:middle;min-width:42px;min-height:42px;border-radius:24px;background:transparent;border:1px solid transparent;color:var(--night-subtle,#626982);font:550 14px Inter,Arial,sans-serif}
+.favorite:hover,.favorite[aria-pressed=true]{background:var(--night-tint,#efeeff);color:var(--accent)}
+.favorite[aria-pressed=true] svg{fill:currentColor}
+.starCard{position:relative}
+.starCard .card{height:100%}
+.starCard strong{padding-right:34px}
+.starCard .favorite{position:absolute;right:9px;top:11px}
+.profiles h1 .favorite{margin-left:10px;border-color:var(--line)}
