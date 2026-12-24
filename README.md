@@ -139,3 +139,11 @@ Some recaps list judges without individual marks. Judge Explorer identifies sing
 - [Archive notes](website/dist/NOTES.md) document historical corrections and matching rules. [Inter](website/dist/Inter-LICENSE.txt) is the site typeface.
 
 CorpsStats is an independent project by [Lukas Curtil](https://github.com/LukasManz). For official results, visit [Drum Corps International](https://www.dci.org/scores/).
+
+## Rights, privacy and corrections
+
+[Site terms](https://corps-stats.vercel.app/legal.html#terms) · [Privacy](https://corps-stats.vercel.app/legal.html#privacy) · [Report an issue privately](https://corps-stats.vercel.app/legal.html#contact)
+
+CorpsStats is unaffiliated with DCI and the groups listed in the archive. The licenses above apply to the identified material only. A link to a source does not grant permission to republish its images, branding or reports. Keep source credits, change descriptions and applicable licenses with redistributed data.
+
+For corrections or rights concerns, email [Lukas Curtil](mailto:lukascurtil@gmail.com) with the affected URL and the requested change. Keep personal documents out of public issues. When proposing new material, include its origin, applicable permission or license, and a description of any modifications.

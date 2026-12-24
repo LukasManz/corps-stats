@@ -6,6 +6,29 @@
     }
   },
   "rewrites": [
-    { "source": "/api/v1/:path*", "destination": "/api/archive" }
+    {
+      "source": "/api/v1/:path*",
+      "destination": "/api/archive"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/:path*",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</legal.html#credits>; rel=\"describedby\", </legal.html#privacy>; rel=\"privacy-policy\", </legal.html#terms>; rel=\"terms-of-service\""
+        }
+      ]
+    }
   ]
 }

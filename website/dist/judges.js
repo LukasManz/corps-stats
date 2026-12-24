@@ -52,6 +52,7 @@ function setup(data){
  '<label>Score source<select id="source"><option value="">All assignments</option>'+options(Object.fromEntries(Object.entries(sources).filter(([k])=>groups.includes(k))))+'</select></label>'+
  '<label>Corps<select id="corps"><option value="">All corps</option>'+options(Object.fromEntries(unique(base.flatMap(r=>r.corps)).sort().map(n=>[n,n])))+'</select></label>'+
  (!current?'<label>Sort by<select id="order">'+options({shows:'Most shows',finals:'Most Finals',name:'Name A–Z',spread:'Widest spread',agreement:'Rank agreement',place:'Best average rank'})+'</select></label>':'')+'</div>'+
+ '<p class="judge-note">Names can overlap. Rank agreement does not establish bias or judge quality. <a href="legal.html#contact">Request a correction</a></p>'+
  '<div id="stats"></div><div id="scope"></div><div id="trend"></div><div class="row"><h2>'+(current?'Assignment history':'Judges')+'</h2><span id="total" role="status"></span></div><div id="list"></div><button id="more" hidden>Show more</button>'+help;
  const controls=[...root.querySelectorAll('.filters select,#q')];
  for(const c of controls){
