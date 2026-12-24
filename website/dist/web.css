@@ -97,3 +97,26 @@ footer a,.notices a{text-underline-offset:.18em}
 .notices{overflow-wrap:anywhere}
 .judge-note{font-size:.9rem;color:var(--night-subtle,#535c73)}
 @media(max-width:700px){footer .wrap>span{flex-basis:100%}footer .wrap{column-gap:1rem}}
+
+/* Archive search */
+#archiveSearch{order:1;display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink)}
+#archiveSearch:hover,#archiveFinder button:hover{background:var(--night-tint,#efeeff);color:var(--accent)}
+@media(min-width:931px) and (max-width:1280px){#navigation{gap:clamp(9px,1.2vw,15px)}}
+@media(max-width:930px){#archiveSearch{order:0;margin-left:auto;margin-right:6px}#theme{margin-left:0}}
+@media(max-width:380px){.top .wrap{width:96%}.top .word{font-size:1rem;gap:5px}#theme,#archiveSearch{margin-right:3px}}
+body:has(#archiveFinder[open]){overflow:hidden}
+#archiveFinder{color:var(--ink);background:var(--night-glass,#fffffff7);width:min(590px,94vw);max-width:94vw;padding:0;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 90px #070c3040;margin:10dvh auto auto;max-height:82dvh;font:normal 15px/1.45 Inter,Arial,sans-serif}
+#archiveFinder::backdrop{background:#0d143755;backdrop-filter:blur(5px)}
+.finderBar{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 20px;border-bottom:1px solid var(--line);color:var(--accent)}
+#archiveFinder input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);padding:0;font:inherit;font-size:16px;cursor:text}
+#archiveFinder input::placeholder{color:var(--night-subtle,#697086)}
+#archiveFinder button{background:none;border:0;border-radius:50%;font-size:24px;width:36px;height:36px;padding:0;line-height:1}
+.finderStatus,.finderHelp{padding:12px 20px;color:var(--night-subtle,#555e74);font-size:13px}
+.finderHelp{border-top:1px solid var(--line);font-size:12px}
+#finderList{max-height:calc(78dvh - 160px);overflow:auto;overscroll-behavior:contain;padding:0 8px 8px}
+#finderList a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+#finderList a:hover{background:var(--night-layer,#f6f7fc)}
+#finderList a[aria-selected=true]{background:var(--night-tint,#eeedff);color:var(--accent)}
+#finderList small{display:block;margin-top:2px;color:var(--night-subtle,#555e74);font-size:12px;font-weight:450}
+#finderList b{font-size:12px;font-weight:550;color:var(--accent)}
+@media(max-width:650px),(max-height:520px){#archiveFinder{margin-top:3dvh}.finderHelp{display:none}.finderBar{gap:8px;padding-left:14px}#finderList{max-height:calc(78dvh - 116px)}}

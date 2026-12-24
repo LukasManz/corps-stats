@@ -155,3 +155,9 @@ In Scores, open a recap or select an individual caption. Where available, the tw
 The optional files in `website/dist/subscores` contain numerical marks from [DCI recaps](https://www.dci.org/scores/), keyed by event ID, caption or zero-based judge column, then corps. Each field stores a label code and a map of pairs in thousandths. CA means Composition + Achievement, TA means Content + Achievement, RP means Repertoire + Performance and CP means Composition + Performance. An asterisk denotes an average. Coverage is partial. Only use published marks that match the event, corps, final score and archived caption or judge total. Never infer a missing component from the total.
 
 Run `node tests/subscores.mjs` from `website` to check the pairs against the archive and test the score table.
+
+### Universal search
+
+Use the magnifying glass or Ctrl+K (⌘K on macOS) on any page. Search by corps, judge, show title, city or season. Add a year to narrow the results, for example `2014 Blue Devils`. Arrow keys move through results, Enter opens the selection and Escape closes the dialog.
+
+The browser loads a static index on first use. Queries stay in the browser until a result is opened. After updating the yearly archives, corps profiles or judge directory, run `node build-search.mjs` from `website` and commit the regenerated `dist/search-index.json`.
