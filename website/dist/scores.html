@@ -7,5 +7,10 @@
 
 <section><div class=tools><nav aria-label="Results view"><button id=leader>Leaderboard</button><button id=recap>Score recap</button></nav>
 <label id=filter>Caption<select id=caption></select></label><label id=group>Panel<select id=panel><option value=all>All judges</option><option value=general_effect>General Effect</option><option value=visual>Visual</option><option value=music>Music</option></select></label></div>
+<div id="splitTools" hidden>
+<button id="splitToggle" type="button" aria-pressed="true" aria-controls="table">Sub-scores</button>
+<span id="splitInfo"></span>
+<a id="splitSource" target="_blank" rel="noopener">DCI recap ↗</a>
+</div>
 <p id=hint aria-live=polite></p><div class=scroll id=scroller tabindex=0 role=region aria-label="Scrollable scores"><table id=table aria-labelledby=title></table></div><div id=empty hidden><strong>Judge scores unavailable</strong><p>This archive has only the overall results for this show.</p><a id=missing target=_blank rel=noopener>View DCI results</a></div></section></div></div></main>
 <footer><div class="wrap"><span>CorpsStats · <span id="dataStatus" role="status">Loading scores…</span></span><a href="api.html">API docs</a><a href="about.html#sources">Sources and coverage</a><a href="legal.html#privacy">Privacy</a><a href="legal.html">Terms &amp; credits</a><a href="legal.html#contact">Contact</a></div></footer><script src="nav.js"></script><script src="seasons.js"></script><script src="scores.js"></script></body></html>

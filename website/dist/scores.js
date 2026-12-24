@@ -81,6 +81,40 @@ function columns(e){
 function judgeLinks(text){
  return text.split(' / ').map(n=>['Unlisted','UNKNOWN. Unknown','J. Missing'].includes(n)?'Unlisted':'<a class="judgeLink" href="judges.html?judge='+encodeURIComponent(n)+'">'+esc(n)+'</a>').join(' / ')
 }
+let splits={}, showSplits=true;
+const splitLabels={
+ CA:['Comp + Achv','Composition + Achievement'],
+ TA:['Cont + Achv','Content + Achievement'],
+ RP:['Rep + Perf','Repertoire + Performance'],
+ CP:['Comp + Perf','Composition + Performance']
+};
+async function loadSplits(y){
+ if(+y<2013)return;
+ try{
+  const response=await fetch('subscores/'+y+'.json');
+  if(response.ok)splits=await response.json();
+ }catch{ /* The base archive works independently of the optional marks. */ }
+}
+$('splitToggle').onclick=()=>{
+ showSplits=!showSplits;
+ $('splitToggle').setAttribute('aria-pressed',String(showSplits));
+ render()
+};
+function splitHeading(field){
+ if(!showSplits||!field)return '';
+ const [short,full]=splitLabels[field[0].slice(0,2)];
+ const prefix=field[0].endsWith('*')?'Avg. ':'';
+ return '<small class="split" title="'+prefix+full+'" aria-label="'+prefix+full+'">'+prefix+short+'</small>'
+}
+function splitMarks(field,corps,total){
+ if(!showSplits||!field)return '';
+ const pair=field[1][corps];
+ if(!pair||pair[0]+pair[1]!==total)return '';
+ const [a,b]=pair.map(n=>(n/1000).toFixed(3));
+ const [left,right]=splitLabels[field[0].slice(0,2)][1].split(' + ');
+ const title=left+' '+a+' + '+right+' '+b;
+ return '<small class="split" title="'+title+'" aria-label="'+title+'">'+a+' + '+b+'</small>'
+}
 function render(){
  remember();
  const e=current(), k=caption.value, has=!!(e.judges||e.assignments||e.historicalCaptions);
@@ -95,8 +129,16 @@ function render(){
  const source=$('source'),detail=has&&(recap||k!=='overall');
  source.href=e.assignments?'https://github.com/doeixd/dci-score-predictor/tree/main/kaggle/dataset':(detail?e.recap:e.url);
  source.textContent=e.historic?'Archive source':e.assignments?'Data source':detail?(e.recap.includes('drumcorps.app')?'DrumCorps.app':e.recap.includes('competitionsuite')?'CompetitionSuite':'DCI')+' recap':'DCI results';
+ $('splitTools').hidden=true;
  $('hint').textContent='';table.innerHTML='';if(recap&&!has){return;}
  let cols=recap?columns(e):[...(has&&k==='overall'?groups.map(g=>[g,labels[g]]):[]),[k,'Score'],['gap','Gap to 1st']];
+ const fields=splits[e.id]||{};
+ const visible=cols.map(([id])=>fields[id]).filter(Boolean);
+ if(visible.length){
+  $('splitTools').hidden=false;
+  $('splitSource').href='https://www.dci.org/scores/recap/'+encodeURIComponent(e.slug)+'/';
+  $('splitInfo').textContent=showSplits?[...new Set(visible.map(([type])=>splitLabels[type.slice(0,2)][1]))].join(' · '):'Totals only';
+ }
  let value=(r,id)=>Math.round(1000*(id==='overall'?r.score:id.startsWith('j')?r.marks[+id.slice(1)]:r.captions[id]));
  let rows=e.results.slice().sort((a,b)=>value(b,sort)-value(a,sort));
  const rank=(r,id)=>1+rows.filter(other=>value(other,id)>value(r,id)).length;
@@ -105,6 +147,7 @@ function render(){
  if(e.historic)info.push(e.historicalCaptions?'Historical captions · Individual judge names unavailable.':'Historical scores · Some meets are listed by city and field.');
  if(e.historic&&e.date==='1977-08-19'&&e.name==='Finals')info.push('Bridgemen performed but were disqualified.');
  if(e.assignments)info.push('Archive subset. Caption scores are combined where multiple judges are listed. Names use archived initials and surnames.');
+ if(recap&&!visible.length)info.push('Sub-scores unavailable for this panel.');
  if(recap){
  info.push('Select a heading to rank by score. Superscripts show placement.');
  if(e.chief)info.push('Chief judge · '+e.chief);
@@ -118,13 +161,13 @@ function render(){
  $('hint').textContent=info.join('   /   ');
  table.className=recap?'recap':'';
  const optional=id=>!recap&&k==='overall'&&groups.includes(id)?'optional':'';
- const head=cols.map(([id,name,judge])=>'<th scope="col" class="'+optional(id)+'" '+(id===sort?'aria-sort="descending"':'')+'>'+(recap?'<button data-key="'+id+'">'+esc(name)+(id===sort?' ↓':'')+'</button>'+(judge?'<em>'+judgeLinks(judge)+'</em>':''):esc(name))+'</th>').join('');
+ const head=cols.map(([id,name,judge])=>'<th scope="col" class="'+optional(id)+'" '+(id===sort?'aria-sort="descending"':'')+'>'+(recap?'<button data-key="'+id+'">'+esc(name)+(id===sort?' ↓':'')+'</button>'+(judge?'<em>'+judgeLinks(judge)+'</em>':''):esc(name))+splitHeading(fields[id])+'</th>').join('');
  const body=rows.map(r=>{
  let pos=rank(r,sort);
  return '<tr'+(pos===1?' data-top':'')+'><td><span data-r="'+pos+'">'+pos+'</span>'+profileLink(r.corps,year.value)+'</td>'+cols.map(([id])=>{
  if(id==='gap'){let gap=value(rows[0],sort)-value(r,sort);return '<td class="gap">'+(gap?(gap/1000).toFixed(3):'—')+'</td>'}
  let v=value(r,id),p=rank(r,id);
- return '<td class="'+optional(id)+(id===sort?' score':p===1?' best':'')+'">'+(v/1000).toFixed(3)+(recap?'<sup aria-label="place '+p+'">'+p+'</sup>':'')+'</td>'
+ return '<td class="'+optional(id)+(id===sort?' score':p===1?' best':'')+'">'+(v/1000).toFixed(3)+(recap?'<sup aria-label="place '+p+'">'+p+'</sup>':'')+splitMarks(fields[id],r.corps,v)+'</td>'
  }).join('')+'</tr>'
  }).join('');
  table.innerHTML='<thead><tr><th scope="col"><span>Rank</span>Corps</th>'+head+'</tr></thead><tbody>'+body+'</tbody>';
@@ -190,6 +233,7 @@ async function start(){
  offline=!(await catalog());
  year.replaceChildren(...seasons.map(y=>new Option(y,y)));
  year.value=seasons.includes(p.get('year'))?p.get('year'):seasons[0];
+ const details=loadSplits(year.value);
  try{
   try{
    if(offline)throw Error();
@@ -198,7 +242,7 @@ async function start(){
   }catch{offline=true;events=await saved()}
   lookup=new Map(events.map(e=>[e.id,e]));season();
   if(lookup.has(p.get('show')))show.value=p.get('show');
-  await loadSelected();
+  await Promise.all([loadSelected(),details]);
   selectShow(p.get('caption')||'overall');
   if(p.get('view')==='recap'){
    recap=true;panel.value=groups.includes(p.get('panel'))?p.get('panel'):'all';refresh();

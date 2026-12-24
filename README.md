@@ -147,3 +147,11 @@ CorpsStats is an independent project by [Lukas Curtil](https://github.com/LukasM
 CorpsStats is unaffiliated with DCI and the groups listed in the archive. The licenses above apply to the identified material only. A link to a source does not grant permission to republish its images, branding or reports. Keep source credits, change descriptions and applicable licenses with redistributed data.
 
 For corrections or rights concerns, email [Lukas Curtil](mailto:lukascurtil@gmail.com) with the affected URL and the requested change. Keep personal documents out of public issues. When proposing new material, include its origin, applicable permission or license, and a description of any modifications.
+
+### Caption sub-scores
+
+In Scores, open a recap or select an individual caption. Where available, the two marks appear below the total. Use **Sub-scores** to hide or restore them. **Avg.** means each component is averaged across judges for that caption. Group and overall totals retain their existing weighting.
+
+The optional files in `website/dist/subscores` contain numerical marks from [DCI recaps](https://www.dci.org/scores/), keyed by event ID, caption or zero-based judge column, then corps. Each field stores a label code and a map of pairs in thousandths. CA means Composition + Achievement, TA means Content + Achievement, RP means Repertoire + Performance and CP means Composition + Performance. An asterisk denotes an average. Coverage is partial. Only use published marks that match the event, corps, final score and archived caption or judge total. Never infer a missing component from the total.
+
+Run `node tests/subscores.mjs` from `website` to check the pairs against the archive and test the score table.
